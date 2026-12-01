@@ -11,7 +11,6 @@ import java.util.*;
 
 public class Jump_Game_2 {
 
-    //
     public static int minJump(int[] arr) {
 
         if (arr.length <= 1) return 0;
@@ -31,29 +30,6 @@ public class Jump_Game_2 {
         }
 
         return jump;
-    }
-
-
-
-    //
-    public int jump(int[] nums) {
-
-        if(nums.length == 1) return 0;
-
-        return solve(0, 0, 0, nums);
-    }
-
-    public int solve(int start, int end, int count, int[] nums){
-
-        if(end >= nums.length-1){
-            return count;
-        }
-
-        int maxReach = 0;
-        for(int i = start; i <= end; i++){
-            maxReach = Math.max(maxReach, i + nums[i]);
-        }
-        return solve(end+1, maxReach, count+1, nums);
     }
 
     public static void main(String[] args) {
