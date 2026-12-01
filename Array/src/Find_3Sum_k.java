@@ -1,34 +1,29 @@
 /**
  Find any three numbers whose sum equals the target from the given array
- Return an empty list if no such triplet exists
 
  Approach: HashSet
  - Time Complexity: O(n²)
  - Space Complexity: O(n)
 
- Approach: Two Pointer (If Array is sorted)
+ Approach: Sorting + Two Pointer
  - Time Complexity: O(n log n + n²) ≈ O(n²)
  - Space Complexity: O(1)
-
  **/
 
 import java.util.*;
 
-public class Find_3Sum {
+public class Find_3Sum_k {
 
     public static List<Integer> find3Sum(int[]arr, int target){
+
         //  Approach: HashSet
 
-        if (arr.length < 3) return new ArrayList<>();
-
         for (int i = 0; i < arr.length - 2; i++) {
-
             int remaining = target - arr[i];
 
             Set<Integer> set = new HashSet<>();
 
             for (int j = i + 1; j < arr.length; j++) {
-
                 int required = remaining - arr[j];
 
                 if (set.contains(required)) {
@@ -43,11 +38,11 @@ public class Find_3Sum {
 
 
         /*
-        // Approach: Two Pointer
+        // Approach: Sorting + Two Pointer
 
-        if (arr.length < 3) return new ArrayList<>();
-
+        Arrays.sort(arr);
         for (int i = 0; i < arr.length - 2; i++) {
+
             int left = i + 1;
             int right = arr.length - 1;
 
@@ -57,8 +52,12 @@ public class Find_3Sum {
                 if (sum == target) {
                     return Arrays.asList(arr[i], arr[left], arr[right]);
                 }
-                else if (sum < target) left++;
-                else right--;
+                else if (sum < target) {
+                    left++;
+                }
+                else {
+                    right--;
+                }
             }
         }
 
@@ -69,8 +68,8 @@ public class Find_3Sum {
 
     public static void main(String[] args) {
 
-        int target = 9;
-        int[] arr = {1, 1, 2, 7};
+        int target = 18;
+        int[] arr = {10, 4, 2, 8, 6};
 
         System.out.println("\nArray : " + Arrays.toString(arr));
         System.out.println("Target : " + target);

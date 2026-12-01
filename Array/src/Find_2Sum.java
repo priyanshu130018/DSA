@@ -6,7 +6,7 @@
  - Time Complexity: O(n)
  - Space Complexity: O(n)
 
- Approach: Two Pointer (If Array is sorted)
+ Approach: Sorting + Two Pointer
  - Time Complexity: O(n)
  - Space Complexity: O(1)
 
@@ -19,6 +19,7 @@ import java.util.*;
 public class Find_2Sum{
 
     public static List<Integer> find2Sum(int[] arr, int target) {
+
         // Approach: HashSet
 
         if (arr.length < 2) return new ArrayList<>();
@@ -40,8 +41,11 @@ public class Find_2Sum{
 
 
 
+
         /*
-        // Approach: Two Pointer (If Array is sorted)
+        // Approach: Sorting + Two Pointer
+
+        Arrays.sort(arr);
 
         if (arr.length < 2) return new ArrayList<>();
 

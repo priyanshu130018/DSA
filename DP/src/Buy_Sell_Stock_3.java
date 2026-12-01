@@ -1,5 +1,5 @@
 /**
- Find the maximum profit by completing at most two buy and sell transactions
+ Find the maximum profit by completing at most 2 buy and sell transactions
 
  Approach: DP
  - Time Complexity: O(n)
@@ -11,7 +11,6 @@ import java.util.Arrays;
 public class Buy_Sell_Stock_3 {
 
     public static int bestTimeBuySell(int[] prices) {
-        // Approach: Dynamic Programming
 
         int buy1 = Integer.MAX_VALUE;
         int buy2 = Integer.MAX_VALUE;
@@ -29,12 +28,30 @@ public class Buy_Sell_Stock_3 {
         }
 
         return profit2;
+
+
+        /*
+        int buy1 = Integer.MIN_VALUE;
+        int sell1 = 0;
+        int buy2 = Integer.MIN_VALUE;
+        int sell2 = 0;
+
+        for (int price : prices) {
+
+            buy1 = Math.max(buy1, -price);
+            sell1 = Math.max(sell1, buy1 + price);
+
+            buy2 = Math.max(buy2, sell1 - price);
+            sell2 = Math.max(sell2, buy2 + price);
+        }
+
+
+         */
     }
 
     public static void main(String[] args) {
 
         int[] prices = {3, 3, 5, 0, 0, 3, 1, 4};
-
         System.out.println("Given prices of stock: " + Arrays.toString(prices));
 
         int res = bestTimeBuySell(prices);
