@@ -1,7 +1,7 @@
 /**
  Find the maximum profit from a single buy and sell transaction
 
- Approach: Traversal
+ Approach: Greedy
  - Time Complexity: O(n)
  - Space Complexity: O(1)
  */
@@ -22,20 +22,15 @@ public class Buy_Sell_Stock_1 {
             profit = Math.max(profit, val - buy);
         }
 
-        /*
-        buy = Math.min(buy, val);
-        profit = Math.max(profit, val - buy);
-        */
-
         return profit;
     }
 
     public static void main(String[] args) {
 
         int[] prices = {7, 1, 5, 3, 6, 4};
-
         System.out.println("Given prices of stock: " + Arrays.toString(prices));
-        int res = bestTimeBuySell(prices);
-        System.out.println("Max Profit: " + res);
+
+
+        System.out.println("Max Profit: " + bestTimeBuySell(prices));
     }
 }
