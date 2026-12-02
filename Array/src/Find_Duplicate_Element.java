@@ -1,18 +1,17 @@
 /**
  Find a duplicate element from the given array
 
- Approach: Using HashSet
- - Time Complexity: O(n)
- - Space Complexity: O(n)
-
  Approach: Frequency Array
  - Time Complexity: O(n)
  - Space Complexity: O(k)
 
- Approach: Floyd's Algorithm
- Only when every number in the array can be used as an index
+ Approach: Floyd's Algorithm (Every element is between 1 and n)
  - Time Complexity: O(n)
  - Space Complexity: O(k)
+
+ Approach: HashSet
+ - Time Complexity: O(n)
+ - Space Complexity: O(n)
  **/
 
 import java.util.Arrays;
@@ -22,35 +21,15 @@ import java.util.Set;
 public class Find_Duplicate_Element {
 
     public static int findDuplicate(int[] arr) {
-        // Approach: HashSet
 
-        Set<Integer> set = new HashSet<>();
-
-        for(int val : arr) {
-            if(set.contains(val)) {
-                return val;
-            }
-            set.add(val);
-        }
-
-        return -1;
-
-
-
-        /*
         // Approach: Frequency Array
-
-        if (arr == null || arr.length == 0) return -1;
 
         int max = 0;
         for (int num : arr) {
-            if (num > max)
-                max = num;
+            max = Math.max(max, num);
         }
 
-        // Create frequency array of size max + 1
         int[] freq = new int[max+1];
-
         for (int num : arr) {
             freq[num]++;
 
@@ -59,7 +38,6 @@ public class Find_Duplicate_Element {
             }
         }
         return -1;
-        */
 
 
 
@@ -73,8 +51,7 @@ public class Find_Duplicate_Element {
         do {
             slow = arr[slow];
             fast = arr[arr[fast]];
-        }
-        while (slow != fast);
+        } while (slow != fast);
 
         slow = 0;
         while (slow != fast) {
@@ -83,6 +60,23 @@ public class Find_Duplicate_Element {
         }
 
         return slow;
+        */
+
+
+
+        /*
+        // Approach: HashSet
+
+        Set<Integer> set = new HashSet<>();
+
+        for(int val : arr) {
+            if(set.contains(val)) {
+                return val;
+            }
+            set.add(val);
+        }
+
+        return -1;
         */
     }
 
