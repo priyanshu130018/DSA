@@ -1,7 +1,7 @@
 /**
  Select the maximum number of non-overlapping activities that can be performed.
 
- Approach: array.Greedy + Sorting
+ Approach: Greedy + Sorting
  - Time Complexity: O(n log n)
  - Space Complexity: O(n)
  **/
