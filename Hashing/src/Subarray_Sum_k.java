@@ -12,7 +12,6 @@ import java.util.*;
 public class Subarray_Sum_k {
 
     public static List<Integer> findSubarray(int[] arr, int sum) {
-        // Approach : Prefix Sum + HashMap
 
         Map<Integer, Integer> map = new HashMap<>();
         List<Integer> subArr = new ArrayList<>();
