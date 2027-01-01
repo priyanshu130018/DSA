@@ -1,11 +1,10 @@
 /**
  Find all elements that appear more than n/3 times in the given array
- Return an empty list if no such element exists
- There can be at most two elements
+ Return an empty list, if no such element exists
+ There can be at most 2 elements
 
  Approach: Boyer-Moore Voting Algorithm
- Same element: count++
- Different element: count--
+           (Same element: count++, Different element: count--)
  - Time Complexity: O(n)
  - Space Complexity: O(1)
 

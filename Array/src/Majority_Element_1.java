@@ -1,11 +1,10 @@
 /**
  Find the element that appears more than n/2 times in the given array
- Return -1 if no majority element exists
- There can be only one element
+ Return -1, if no majority element exists
+ There can be only 1 element
 
  Approach: Boyer-Moore Voting Algorithm
- Same element: count++
- Different element: count--
+           (Same element: count++, Different element: count--)
  - Time Complexity: O(n)
  - Space Complexity: O(1)
 
@@ -20,24 +19,27 @@ import java.util.Arrays;
 public class Majority_Element_1 {
 
     public static int findMajorityEle(int[] arr) {
+
         // Approach: Boyer-Moore Voting Algorithm
 
-        // same element: count++
-        // different element: count--
         if (arr == null || arr.length == 0) return -1;
 
-        // find elements and count
-        int n = arr.length, count = 0, num = -1;
+        int n = arr.length;
+        int count = 0, num = -1;
 
+        // Count
         for (int val : arr) {
-            if (count == 0) num = val;
 
-            if (val == num) count++;
+            if (count == 0) {
+                num = val;
+            }
 
-            else count--;
+            if (val == num) {
+                count++;
+            } else count--;
         }
 
-        // verify
+        // Verify
         count = 0;
         for (int val : arr) {
             if (val == num) {
