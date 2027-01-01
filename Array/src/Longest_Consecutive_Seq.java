@@ -1,13 +1,13 @@
 /**
  Find the length of the longest consecutive sequence in an unsorted array.
 
- Approach: HashSet
- - Time Complexity: O(n)
- - Space Complexity: O(n)
-
  Approach: Sorting
  - Time Complexity: O(n log n)
  - Space Complexity: O(1)
+
+ Approach: HashSet
+ - Time Complexity: O(n)
+ - Space Complexity: O(n)
  **/
 
 import java.util.*;
@@ -15,6 +15,31 @@ import java.util.*;
 public class Longest_Consecutive_Seq {
 
     public static int longestSeq(int[] arr) {
+
+        // Approach: Sorting
+
+        if (arr == null || arr.length == 0) return 0;
+
+        Arrays.sort(arr);
+
+        int count = 1, len = 0;
+        for (int i = 0; i < arr.length-1; i++) {
+
+            if (arr[i] == arr[i+1])
+                continue;
+
+            if (arr[i] + 1 == arr[i+1]) {
+                count++;
+            }
+            else count = 1;
+
+            len = Math.max(len, count);
+        }
+        return len;
+
+
+
+        /*
         // Approach: HashSet
 
         Set<Integer> set = new HashSet<>();
@@ -36,29 +61,6 @@ public class Longest_Consecutive_Seq {
                 }
                 len = Math.max(len, count);
             }
-        }
-        return len;
-
-
-        /*
-        // Approach: Sorting
-
-        if (arr == null || arr.length == 0) return 0;
-
-        Arrays.sort(arr);
-
-        int count = 1, len = 0;
-        for (int i = 0; i < arr.length-1; i++) {
-
-            if (arr[i] == arr[i+1])
-                continue;
-
-            if (arr[i] + 1 == arr[i+1]) {
-                count++;
-            }
-            else count = 1;
-
-            len = Math.max(len, count);
         }
         return len;
         */

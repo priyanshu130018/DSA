@@ -1,19 +1,60 @@
 /**
  Find the longest palindromic substring in a given string
 
- Approach 1: Manacher's Algorithm
+ Approach: Manacher's Algorithm
  - Time Complexity: O(n)
  - Space Complexity: O(n)
 
- Approach 2: DP
+ Approach: DP
  - Time Complexity: O(n²)
  - Space Complexity: O(n²)
+
+ Approach: Expand around center
+ - Time Complexity: O(n²)
+ - Space Complexity: O(1)
  **/
 
 public class Longest_Palindromic_Substring {
 
+    // Approach: Expand around center
+
+    public String longestPali(String s) {
+        int start = 0, maxLen = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            // Odd length palindrome
+            int len1 = expand(s, i, i);
+
+            // Even length palindrome
+            int len2 = expand(s, i, i + 1);
+
+            int len = Math.max(len1, len2);
+
+            if (len > maxLen) {
+                maxLen = len;
+                start = i - (len - 1) / 2;
+            }
+        }
+
+        return s.substring(start, start + maxLen);
+    }
+
+    private int expand(String s, int left, int right) {
+
+        while (left >= 0 && right < s.length()
+                && s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+
+        return right - left - 1;
+    }
+
+
     public static String longestPalindrome(String s) {
-        // Manacher's Algorithm
+
+        // Approach: Manacher's Algorithm
 
         if (s == null || s.isEmpty()) return "";
 
@@ -63,7 +104,7 @@ public class Longest_Palindromic_Substring {
 
 
         /*
-        // Approach 2: Dynamic Programming
+        // Approach: Dynamic Programming
 
         int n = s.length();
         boolean[][] dp = new boolean[n][n];

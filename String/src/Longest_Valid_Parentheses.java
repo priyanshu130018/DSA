@@ -1,6 +1,10 @@
 /**
  Find the length of the longest valid Parentheses substring.
 
+ Approach: DP
+ - Time Complexity: O(n)
+ - Space Complexity: O(n)
+
  Approach: Stack (Index-based)
  - Time Complexity: O(n)
  - Space Complexity: O(n)
@@ -11,6 +15,8 @@ import java.util.Stack;
 public class Longest_Valid_Parentheses {
 
     public static int longestValidParentheses(String str) {
+
+        // Approach: DP
 
         int n = str.length();
         int[] dp = new int[n];
