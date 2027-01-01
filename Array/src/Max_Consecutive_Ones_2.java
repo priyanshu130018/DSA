@@ -1,48 +1,48 @@
 /**
- Find the maximum number of consecutive 1s if you can flip at most one 0
+ Find the maximum number of consecutive 1s if you can flip at most k zeros.
 
- Approach: array.Sliding Window
+ Approach: Sliding Window + Two Pointers
  - Time Complexity: O(n)
  - Space Complexity: O(1)
  **/
 
-import java.util.*;
+import java.util.Arrays;
 
 public class Max_Consecutive_Ones_2 {
 
-    public static int maxConsecutiveOnes(int[] arr) {
+    public static int longestOnes(int[] arr, int k) {
 
         int left = 0;
-        int zeroCount = 0;
-        int maxCount = 0;
+        int zeros = 0;
+        int maxLen = 0;
 
         for (int right = 0; right < arr.length; right++) {
 
             if (arr[right] == 0) {
-                zeroCount++;
+                zeros++;
             }
 
-            while (zeroCount > 1) {
+            // shrink window
+            while (zeros > k) {
 
                 if (arr[left] == 0) {
-                    zeroCount--;
+                    zeros--;
                 }
-
                 left++;
             }
 
-            maxCount = Math.max(maxCount, right - left + 1);
+            maxLen = Math.max(maxLen, right - left + 1);
         }
 
-        return maxCount;
+        return maxLen;
     }
 
     public static void main(String[] args) {
 
-        int[] arr = {1, 1, 0, 1, 1, 1, 0, 1};
-
+        int[] arr = {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0};
+        int k = 2;
         System.out.println("Array : " + Arrays.toString(arr));
 
-        System.out.println("Max Consecutive 1s : " + maxConsecutiveOnes(arr));
+        System.out.println("Max Consecutive 1s : " + longestOnes(arr, k));
     }
 }
