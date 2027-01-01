@@ -1,7 +1,7 @@
 /**
  Find the minimum number of boats needed to rescue all people when each boat can carry at most two people.
 
- Approach: array.Greedy + Two Pointer
+ Approach: Two Pointer + Greedy
  - Time Complexity: O(n log n)
  - Space Complexity: O(1)
  **/

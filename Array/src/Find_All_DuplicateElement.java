@@ -12,7 +12,7 @@
 
 import java.util.*;
 
-public class All_Duplicate_Element {
+public class Find_All_DuplicateElement {
 
     public static List<Integer> findAllDuplicates(int[] arr) {
 
