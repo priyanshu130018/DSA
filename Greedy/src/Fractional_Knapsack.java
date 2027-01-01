@@ -1,7 +1,7 @@
 /**
  Maximize the total value in a knapsack by taking whole or fractional items within the given capacity.
 
- Approach: array.Greedy + Sorting
+ Approach: Sorting + Greedy
  - Time Complexity: O(n log n)
  - Space Complexity: O(n)
  **/
@@ -20,19 +20,16 @@ public class Fractional_Knapsack {
         }
     }
 
-    public static double fractionalKnapsack(
-            int[] values,
-            int[] weights,
-            int capacity) {
+    public static double fractionalKnapsack(int[] values, int[] weights, int capacity) {
 
         int n = values.length;
-
         Item[] items = new Item[n];
 
         for (int i = 0; i < n; i++) {
             items[i] = new Item(values[i], weights[i]);
         }
 
+        // Sort the item by comparing ratio of value/weight
         Arrays.sort(items, (a, b) ->
                 Double.compare(
                         (double) b.value / b.weight,
@@ -49,16 +46,16 @@ public class Fractional_Knapsack {
                 break;
             }
 
+            // Add the entire item if it fits
             if (item.weight <= remainingCapacity) {
 
                 totalValue += item.value;
                 remainingCapacity -= item.weight;
 
-            } else {
-
-                totalValue +=
-                        ((double) item.value / item.weight)
-                                * remainingCapacity;
+            }
+            // Fill the remaining capacity with fractional part
+            else {
+                totalValue += ((double) item.value / item.weight) * remainingCapacity;
 
                 remainingCapacity = 0;
             }
@@ -69,17 +66,14 @@ public class Fractional_Knapsack {
 
     public static void main(String[] args) {
 
-        int[] values = {60, 100, 120};
+        int[] values = {40, 100, 120};
         int[] weights = {10, 20, 30};
-        int capacity = 50;
+        int capacity = 35;
 
         System.out.println("Values: " + Arrays.toString(values));
         System.out.println("Weights: " + Arrays.toString(weights));
         System.out.println("Capacity: " + capacity);
 
-        double result =
-                fractionalKnapsack(values, weights, capacity);
-
-        System.out.println("Maximum Value: " + result);
+        System.out.println("Maximum Value: " + fractionalKnapsack(values, weights, capacity));
     }
 }

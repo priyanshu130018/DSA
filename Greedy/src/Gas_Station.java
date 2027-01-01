@@ -1,7 +1,7 @@
 /**
  Find the starting gas station from which the car can complete the circuit.
 
- Approach: array.Greedy Traversal
+ Approach: Greedy Traversal
  - Time Complexity: O(n)
  - Space Complexity: O(1)
  **/
@@ -22,14 +22,17 @@ public class Gas_Station {
             totalGas += gas[i];
             totalCost += cost[i];
 
+            // Calculate the cost to move
             currentGas += gas[i] - cost[i];
 
+            // if negative, Reset
             if (currentGas < 0) {
                 start = i + 1;
                 currentGas = 0;
             }
         }
 
+        // Check if completing the circuit is possible
         if (totalGas < totalCost) {
             return -1;
         }
