@@ -15,6 +15,7 @@ import java.util.Arrays;
 public class Max_Subarray_Sum {
 
     public static int MaxSum(int[] arr) {
+
         // Approach: Kadane's Algorithm
 
         if (arr.length == 0) return 0;
@@ -22,9 +23,9 @@ public class Max_Subarray_Sum {
         int maxSum = arr[0];
         int curSum = arr[0];
 
-        for(int i = 1; i < arr.length; i++){
+        for(int val : arr){
 
-            curSum = Math.max(curSum + arr[i], arr[i]);
+            curSum = Math.max(curSum + val, val);
             maxSum = Math.max(maxSum, curSum);
         }
         return maxSum;

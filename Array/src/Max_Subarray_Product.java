@@ -19,20 +19,20 @@ public class Max_Subarray_Product {
     public static int MaxProduct(int[] arr) {
         // Approach 1: DP
 
-        if (arr.length == 0) return 0;
-
-        int curMax = arr[0];
-        int curMin = arr[0];
+        int curMax = 1;
+        int curMin = 1;
         int maxProd = arr[0];
 
-        for (int i = 1; i < arr.length; i++) {
-            // -2,3,4
-            int temp = curMax;
-            curMax = Math.max(arr[i],
-                      Math.max(curMax * arr[i], curMin * arr[i]) );
+        for (int val : arr) {
+            // -2,3,-4
+            int prevMax = curMax;
+            int prevMin = curMin;
 
-            curMin = Math.min(arr[i],
-                      Math.min(temp * arr[i], curMin * arr[i]) );
+            curMax = Math.max(val,
+                      Math.max(prevMax * val, prevMin * val) );
+
+            curMin = Math.min(val,
+                      Math.min(prevMax * val, prevMin * val) );
 
             maxProd = Math.max(maxProd, curMax);
         }
