@@ -1,7 +1,7 @@
 /**
  Partition a string into as many parts as possible so that each character appears in at most one part.
 
- Approach: array.Greedy + Last Index
+ Approach: Greedy + Last Index
  - Time Complexity: O(n)
  - Space Complexity: O(1)
  **/
@@ -25,10 +25,7 @@ public class Partition_Labels {
 
         for (int i = 0; i < s.length(); i++) {
 
-            end = Math.max(
-                    end,
-                    lastIndex[s.charAt(i) - 'a']
-            );
+            end = Math.max(end, lastIndex[s.charAt(i) - 'a']);
 
             if (i == end) {
                 res.add(end - start + 1);
@@ -41,12 +38,9 @@ public class Partition_Labels {
 
     public static void main(String[] args) {
 
-        String s = "ababcbacadefegdehijhklij";
+        String str = "ababcbacadefegdehijhkliaj";
+        System.out.println("String: " + str);
 
-        System.out.println("String: " + s);
-
-        List<Integer> result = partitionLabels(s);
-
-        System.out.println("Partition Sizes: " + result);
+        System.out.println("Partition Sizes: " + partitionLabels(str));
     }
 }
